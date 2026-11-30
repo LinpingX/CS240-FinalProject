@@ -10,8 +10,8 @@
 ## 1. ภาพรวมโปรเจกต์
 
 **Kitchen Compass** ช่วยให้ผู้ใช้สามารถ:
-1. ค้นหาและเลือกดูสูตรอาหารจากฐานข้อมูลสาธารณะ (Items Page)
-2. ตรวจสอบรายละเอียดวัตถุดิบ วิธีทำ และแหล่งที่มาของสูตร (Detail Page)
+1. ค้นหาและเลือกดูสูตรอาหาร กรองตามหมวดหมู่ และแบ่งหน้าผลลัพธ์ (Items Page)
+2. ตรวจสอบรายละเอียดวัตถุดิบ ปริมาณ วิธีทำ และลิงก์วิดีโอ YouTube (Detail Page)
 3. บันทึกเมนูที่สนใจเก็บไว้ในคอลเลกชันส่วนตัว (Collection Page)
 4. สร้าง **Shopping List** อัตโนมัติจากเมนูในคอลเลกชัน โดยรวมวัตถุดิบที่ซ้ำกันข้ามสูตร นับจำนวนสูตรที่ใช้ร่วมกัน ติ๊กซื้อแล้ว คัดลอกรายการ และสลับธีม Light / Dark ได้ (Extended Page)
 
@@ -24,7 +24,7 @@
 - **เหตุผลที่เลือกใช้:**
   - เปิดใช้งานฟรีสำหรับการศึกษาโดยใช้ Public Test Key (`1`)
   - มีข้อมูลสูตรอาหารครบทั้งชื่อเมนู รูปภาพ หมวดหมู่ ประเทศต้นกำเนิด วิธีทำ และฟิลด์ส่วนผสม-ปริมาณ (`strIngredient1..20`, `strMeasure1..20`)
-  - มี Endpoint สำหรับการค้นหา (`search.php`) กรองหมวดหมู่ (`filter.php`) และดึงรายละเอียดตาม ID (`lookup.php?i=...`)
+  - มี Endpoint ครบสำหรับการค้นหา (`search.php`), กรองหมวดหมู่ (`filter.php`), ดึงหมวดหมู่ (`list.php?c=list`) และดึงรายละเอียดตาม ID (`lookup.php?i=...`)
 
 ---
 
@@ -69,7 +69,7 @@ node script/fetch-sample.mjs
 ├── docs/
 │   ├── deploy-guide.md          # ขั้นตอน Deploy บน Vercel และ Netlify
 │   ├── presentation-outline.md  # Outline สไลด์นำเสนอ 15 นาที + สคริปต์พูด
-│   └── responsive-checklist.md  # รายการตรวจ Responsive & Accessibility
+│   └── responsive-checklist.md  # รายงานตรวจ Responsive & Accessibility
 ├── public/
 │   ├── _redirects               # SPA fallback สำหรับ Netlify
 │   └── members/                 # รูปโปรไฟล์สมาชิก (Placeholder SVG)
@@ -80,26 +80,41 @@ node script/fetch-sample.mjs
 ├── script/
 │   └── fetch-sample.mjs         # สคริปต์ดึงข้อมูลตัวอย่างจาก TheMealDB
 ├── src/
-│   ├── api/                     # (สมาชิก A) API client สำหรับเชื่อมต่อ TheMealDB
-│   ├── components/              # คอมโพเนนต์ใช้ซ้ำ (เช่น ThemeSwitcher, SkeletonCard, ErrorState)
+│   ├── api/
+│   │   └── mealApi.ts           # (A) ฟังก์ชันเรียก TheMealDB REST API
+│   ├── components/
+│   │   ├── ErrorState.tsx       # (A) คอมโพเนนต์แจ้ง Error พร้อมปุ่ม Retry
+│   │   ├── FavoriteButton.tsx   # (B) ปุ่มบันทึก/ลบรายการโปรด
+│   │   ├── IngredientList.tsx   # (B) แสดงรายการส่วนผสมในหน้า Detail
+│   │   ├── ItemCard.tsx         # (A) การ์ดแสดงเมนูอาหาร
+│   │   ├── SkeletonCard.tsx     # (A) Skeleton loading card
+│   │   └── ThemeSwitcher.tsx    # (C) ปุ่มสลับธีม Light / Dark
 │   ├── data/
-│   │   └── members.ts           # ข้อมูลสมาชิกทีมพัฒนา (interface Member)
+│   │   └── members.ts           # (C) ข้อมูลสมาชิกทีมพัฒนา (interface Member)
 │   ├── hooks/
-│   │   └── useShoppingList.ts   # Custom hook (สมาชิก C) ดึงหลายเมนูด้วย useQueries
-│   ├── layouts/                 # (สมาชิก A) RootLayout
+│   │   ├── useCollectionMeals.ts # (B) ดึงข้อมูลเมนูในคอลเลกชันด้วย useQueries
+│   │   ├── useMealDetail.ts     # (B) ดึงรายละเอียดเมนูเดียวด้วย useQuery
+│   │   └── useShoppingList.ts   # (C) ดึงหลายเมนูด้วย useQueries และรวมส่วนผสม
+│   ├── layouts/
+│   │   └── RootLayout.tsx       # (A) โครงสร้าง Navbar, Outlet และ Footer
 │   ├── pages/
-│   │   ├── AboutPage.tsx        # (สมาชิก C) หน้าข้อมูลทีม, API Attribution, Tech Stack
-│   │   └── ExtendedPage.tsx     # (สมาชิก C) หน้า Shopping List Generator
+│   │   ├── AboutPage.tsx        # (C) หน้าข้อมูลทีม, API Attribution, Tech Stack
+│   │   ├── CollectionPage.tsx   # (B) หน้าคอลเลกชันเมนูโปรด
+│   │   ├── DetailPage.tsx       # (B) หน้ารายละเอียดสูตรอาหาร
+│   │   ├── ExtendedPage.tsx     # (C) หน้า Shopping List Generator
+│   │   └── ItemsPage.tsx        # (A) หน้าค้นหา กรอง และแสดงเมนูทั้งหมด
 │   ├── store/
-│   │   ├── useShoppingStore.ts  # (สมาชิก C) Zustand + persist เก็บ checked: string[]
-│   │   └── useThemeStore.ts     # (สมาชิก C) Zustand + persist เก็บ theme: 'light' | 'dark'
+│   │   ├── useCollectionStore.ts # (B) Zustand + persist เก็บ ids: string[]
+│   │   ├── useShoppingStore.ts  # (C) Zustand + persist เก็บ checked: string[]
+│   │   └── useThemeStore.ts     # (C) Zustand + persist เก็บ theme: 'light' | 'dark'
 │   ├── types/
-│   │   └── shopping.ts          # Type/Interface สำหรับสูตรอาหารและวัตถุดิบรวม
+│   │   ├── meal.ts              # (A) Type/Interface ของ TheMealDB และ getIngredients
+│   │   └── shopping.ts          # (C) Type สำหรับ AggregatedIngredient
 │   ├── utils/
-│   │   └── mealIngredients.ts   # ฟังก์ชันดึง/รวมส่วนผสมซ้ำ และฟอร์แมตข้อความคัดลอก
-│   ├── App.tsx                  # ตัวสลับพรีวิวชั่วคราวระหว่างรอ router.tsx จากสมาชิก A
+│   │   └── mealIngredients.ts   # (C) รวมส่วนผสมซ้ำและฟอร์แมตข้อความคัดลอก
 │   ├── index.css                # Tailwind CSS v4 + DaisyUI v5
-│   └── main.tsx                 # Entry point
+│   ├── main.tsx                 # Entry point (QueryClientProvider + RouterProvider)
+│   └── router.tsx               # (A) React Router (createBrowserRouter)
 ├── .gitignore
 ├── package.json
 ├── tsconfig.app.json
@@ -115,16 +130,16 @@ node script/fetch-sample.mjs
 
 | ประเภท State | เครื่องมือ | ข้อมูลที่จัดเก็บ | เหตุผล |
 |---|---|---|---|
-| **Server State** | **TanStack Query v5** (`useQuery`, `useQueries`) | ข้อมูลสูตรอาหารและส่วนผสมจาก TheMealDB API | จัดการ Cache (`queryKey: ['meal', id]`), `staleTime`, สถานะ Loading / Error และการ Retry อัตโนมัติ |
-| **Client State** | **Zustand** (+ `persist`) | 1. ID เมนูในคอลเลกชัน (B)<br>2. `theme` (`light` \| `dark`) (C)<br>3. `checked: string[]` รายการที่ติ๊กซื้อแล้ว (C) | เก็บเฉพาะสถานะฝั่งเบราว์เซอร์และ ID เท่านั้น **ไม่เก็บ Object ข้อมูลเต็มจาก API ลงใน Store** |
+| **Server State** | **TanStack Query v5** (`useQuery`, `useQueries`) | ข้อมูลสูตรอาหารและส่วนผสมจาก TheMealDB API | ใช้ `queryKey: ['meal', id]` ร่วมกันระหว่าง `DetailPage`, `CollectionPage`, และ `ExtendedPage` พร้อม `staleTime` เพื่อแชร์ Cache และจัดการ Loading/Error/Retry อัตโนมัติ |
+| **Client State** | **Zustand** (+ `persist`) | 1. `ids: string[]` ใน `useCollectionStore` (B)<br>2. `theme` (`light` \| `dark`) ใน `useThemeStore` (C)<br>3. `checked: string[]` ใน `useShoppingStore` (C) | เก็บเฉพาะสถานะฝั่งเบราว์เซอร์และ ID เท่านั้น **ไม่เก็บ Object ข้อมูลเต็มจาก API ลงใน Store** |
 
 ---
 
 ## 6. หน้าที่ของสมาชิก (3 คน)
 
-- **สมาชิก A:** วางโครงสร้างโปรเจกต์, `router.tsx`, `RootLayout`, API Client, Base Types, `ItemsPage`, `SkeletonCard`, `ErrorState`
-- **สมาชิก B:** `DetailPage`, Zustand Collection Store (เก็บเฉพาะ ID เมนู), `CollectionPage`
-- **สมาชิก C:** `AboutPage`, `ExtendedPage` (Shopping List Generator + `useShoppingList` + `useShoppingStore`), `ThemeSwitcher` (`useThemeStore`), Responsive & Accessibility Polish, `README.md`, Sample Data, เอกสารนำเสนอ และ Deploy Config
+- **สมาชิก A:** วางโครงสร้างโปรเจกต์, `router.tsx`, `RootLayout`, `mealApi.ts`, `types/meal.ts`, `ItemsPage`, `ItemCard`, `SkeletonCard`, `ErrorState`
+- **สมาชิก B:** `DetailPage`, `useMealDetail`, `useCollectionMeals`, `useCollectionStore` (เก็บเฉพาะ ID เมนู), `CollectionPage`, `FavoriteButton`, `IngredientList`
+- **สมาชิก C:** `AboutPage`, `ExtendedPage` (Shopping List Generator + `useShoppingList` + `useShoppingStore`), `ThemeSwitcher` (`useThemeStore`), Responsive & Accessibility Audit/Polish, `README.md`, Sample Data, เอกสารนำเสนอ และ Deploy Config
 
 ---
 
