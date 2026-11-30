@@ -1,66 +1,26 @@
-import type {
-  AggregatedIngredient,
-  MealDetailRecord,
-  MealIngredientField,
-  MealIngredientIndex,
-  MealLookupResponse,
-  MealMeasureField,
-} from '../types/shopping'
-
-const INGREDIENT_INDICES: readonly MealIngredientIndex[] = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-]
-
-const THEMEALDB_LOOKUP_URL = 'https://www.themealdb.com/api/json/v1/1/lookup.php'
-
-export async function fetchMealDetailById(
-  id: string,
-  signal?: AbortSignal,
-): Promise<MealDetailRecord> {
-  const response = await fetch(
-    `${THEMEALDB_LOOKUP_URL}?i=${encodeURIComponent(id)}`,
-    { signal },
-  )
-
-  if (!response.ok) {
-    throw new Error(`ไม่สามารถดึงข้อมูลเมนูรหัส ${id} ได้ (HTTP ${response.status})`)
-  }
-
-  const data = (await response.json()) as MealLookupResponse
-  const meal = data.meals?.[0]
-
-  if (!meal) {
-    throw new Error(`ไม่พบข้อมูลสูตรอาหารรหัส ${id} ในระบบ TheMealDB`)
-  }
-
-  return meal
-}
+import { getIngredients, type MealDetail } from '../types/meal'
+import type { AggregatedIngredient } from '../types/shopping'
 
 function normalizeIngredientKey(rawName: string): string {
   return rawName.trim().toLowerCase().replace(/\s+/g, ' ')
 }
 
 export function aggregateMealIngredients(
-  meals: readonly MealDetailRecord[],
+  meals: readonly MealDetail[],
 ): AggregatedIngredient[] {
   const map = new Map<string, AggregatedIngredient>()
 
   for (const meal of meals) {
-    for (const index of INGREDIENT_INDICES) {
-      const ingredientKey: MealIngredientField = `strIngredient${index}`
-      const measureKey: MealMeasureField = `strMeasure${index}`
+    const items = getIngredients(meal)
 
-      const rawIngredient = meal[ingredientKey]?.trim() ?? ''
-      if (!rawIngredient) continue
-
-      const rawMeasure = meal[measureKey]?.trim() ?? ''
-      const normalizedKey = normalizeIngredientKey(rawIngredient)
+    for (const { ingredient, measure } of items) {
+      const normalizedKey = normalizeIngredientKey(ingredient)
       const existing = map.get(normalizedKey)
 
       if (!existing) {
         map.set(normalizedKey, {
           key: normalizedKey,
-          name: rawIngredient,
+          name: ingredient,
           recipeCount: 1,
           mealIds: [meal.idMeal],
           mealNames: [meal.strMeal],
@@ -68,15 +28,14 @@ export function aggregateMealIngredients(
             {
               mealId: meal.idMeal,
               mealName: meal.strMeal,
-              measure: rawMeasure || 'ตามชอบ',
+              measure: measure || 'ตามชอบ',
             },
           ],
         })
         continue
       }
 
-      const alreadyCountedMeal = existing.mealIds.includes(meal.idMeal)
-      if (!alreadyCountedMeal) {
+      if (!existing.mealIds.includes(meal.idMeal)) {
         existing.recipeCount += 1
         existing.mealIds.push(meal.idMeal)
         existing.mealNames.push(meal.strMeal)
@@ -85,7 +44,7 @@ export function aggregateMealIngredients(
       existing.measures.push({
         mealId: meal.idMeal,
         mealName: meal.strMeal,
-        measure: rawMeasure || 'ตามชอบ',
+        measure: measure || 'ตามชอบ',
       })
     }
   }

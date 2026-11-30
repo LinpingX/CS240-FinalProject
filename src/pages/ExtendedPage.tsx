@@ -1,30 +1,18 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router'
+import { ErrorState } from '../components/ErrorState'
 import ThemeSwitcher from '../components/ThemeSwitcher'
 import { useShoppingList } from '../hooks/useShoppingList'
+import { useCollectionStore } from '../store/useCollectionStore'
 import { useShoppingStore } from '../store/useShoppingStore'
 import type { AggregatedIngredient } from '../types/shopping'
 import { formatShoppingListText } from '../utils/mealIngredients'
-
-interface SampleMealOption {
-  id: string
-  label: string
-}
-
-const SAMPLE_MEAL_OPTIONS: readonly SampleMealOption[] = [
-  { id: '52772', label: 'Teriyaki Chicken Casserole' },
-  { id: '52874', label: 'Beef and Mustard Pie' },
-  { id: '52977', label: 'Corba (Lentil Soup)' },
-  { id: '52802', label: 'Fish Pie' },
-]
-
-const DEFAULT_DEMO_IDS: readonly string[] = ['52772', '52874', '52977']
 
 type SortOrder = 'recipes' | 'name'
 
 interface ExtendedPageProps {
   /**
-   * ส่ง IDs จาก Collection Store ของสมาชิก B เมื่อพร้อมใช้งาน
-   * หากยังไม่ส่งเข้ามา จะใช้โหมดทดสอบด้วย ID ตัวอย่างแทนอัตโนมัติ
+   * ระบุ IDs เองได้สำหรับการทดสอบ (ค่าเริ่มต้นอ่านจาก useCollectionStore ของสมาชิก B)
    */
   collectionIds?: readonly string[]
 }
@@ -112,18 +100,17 @@ function IngredientRow({
 
 /**
  * หน้า Extended Page: Shopping List Generator
- * รวมส่วนผสมจากเมนูในคอลเลกชันด้วย TanStack Query (useQueries)
+ * อ่านเฉพาะ ID เมนูจาก useCollectionStore ของสมาชิก B แล้วดึงข้อมูลด้วย TanStack Query (useQueries)
  * และเก็บสถานะการติ๊กซื้อแล้วใน Zustand (useShoppingStore)
  */
 export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
-  const isUsingExternalStore = collectionIds !== undefined
-  const [demoIds, setDemoIds] = useState<string[]>([...DEFAULT_DEMO_IDS])
+  const storeIds = useCollectionStore((state) => state.ids)
+  const activeIds = collectionIds ?? storeIds
+
   const [searchTerm, setSearchTerm] = useState('')
   const [hideChecked, setHideChecked] = useState(false)
   const [sortOrder, setSortOrder] = useState<SortOrder>('recipes')
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
-
-  const activeIds = isUsingExternalStore ? collectionIds : demoIds
 
   const checked = useShoppingStore((state) => state.checked)
   const toggleItem = useShoppingStore((state) => state.toggleItem)
@@ -137,6 +124,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
     isFetching,
     isError,
     failedIds,
+    missingIds,
     errorMessage,
     retryAll,
   } = useShoppingList(activeIds)
@@ -173,12 +161,6 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
     })
   }, [ingredients, searchTerm, hideChecked, checkedSet, sortOrder])
 
-  const toggleDemoId = (id: string): void => {
-    setDemoIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    )
-  }
-
   const handleCopyList = async (): Promise<void> => {
     if (ingredients.length === 0) return
 
@@ -199,9 +181,9 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
       : 0
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6">
       {/* Header */}
-      <header className="mb-6 flex flex-col gap-4 rounded-2xl border border-base-300 bg-base-200/70 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <header className="flex flex-col gap-4 rounded-2xl border border-base-300 bg-base-200/70 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div className="space-y-1.5">
           <span className="badge badge-primary badge-outline">
             Extended Feature
@@ -210,7 +192,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
             Shopping List Generator
           </h1>
           <p className="text-sm text-base-content/80 sm:text-base">
-            รวมส่วนผสมจากสูตรอาหารในคอลเลกชันอัตโนมัติ นับจำนวนสูตรที่ใช้ร่วมกัน และติ๊กซื้อแล้วได้ทันที
+            รวมส่วนผสมจากสูตรอาหารในรายการโปรดอัตโนมัติ นับจำนวนสูตรที่ใช้ร่วมกัน และติ๊กซื้อแล้วได้ทันที
           </p>
         </div>
 
@@ -219,88 +201,33 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
         </div>
       </header>
 
-      {/* Demo mode selector while waiting for Member B's collection store */}
-      {!isUsingExternalStore && (
-        <section
-          aria-label="ชุดข้อมูลทดสอบระหว่างรอ Store ของสมาชิก B"
-          className="mb-6 rounded-2xl border border-info/40 bg-info/10 p-4 sm:p-5"
-        >
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="text-sm font-bold text-base-content sm:text-base">
-                  โหมดทดสอบด้วย ID ตัวอย่าง (รอเชื่อม Collection Store ของสมาชิก B)
-                </h2>
-                <p className="text-xs text-base-content/80 sm:text-sm">
-                  เลือกหรือยกเลิกเมนูตัวอย่างด้านล่าง เพื่อดูการรวมวัตถุดิบซ้ำและการจัดการ Cache ของ TanStack Query
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setDemoIds([...DEFAULT_DEMO_IDS])}
-                  className="btn btn-sm btn-outline min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  รีเซ็ตตัวอย่าง
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDemoIds([])}
-                  className="btn btn-sm btn-ghost min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  ทดสอบหน้าว่าง
-                </button>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {SAMPLE_MEAL_OPTIONS.map((sample) => {
-                const active = demoIds.includes(sample.id)
-                return (
-                  <button
-                    key={sample.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => toggleDemoId(sample.id)}
-                    className={`btn btn-sm h-auto min-h-11 max-w-full whitespace-normal py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                      active ? 'btn-primary' : 'btn-outline bg-base-100'
-                    }`}
-                  >
-                    <span>{active ? '✓' : '+'}</span>
-                    <span>{sample.label}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Empty State */}
       {uniqueIds.length === 0 && (
         <section className="card border border-dashed border-base-300 bg-base-100 p-8 text-center sm:p-12">
-          <div className="mx-auto max-w-md space-y-3">
+          <div className="mx-auto max-w-md space-y-4">
             <p className="text-4xl" aria-hidden="true">
               🛒
             </p>
             <h2 className="text-xl font-bold text-base-content">
-              ยังไม่มีเมนูในรายการสำหรับสร้าง Shopping List
+              ยังไม่มีเมนูในรายการโปรดสำหรับสร้าง Shopping List
             </h2>
-            <p className="text-sm text-base-content/75">
-              เพิ่มสูตรอาหารที่สนใจลงในคอลเลกชันของคุณก่อน แล้วระบบจะรวบรวมวัตถุดิบทั้งหมดให้อัตโนมัติที่นี่
+            <p className="text-sm text-base-content/80">
+              กดหัวใจ (Save) ที่สูตรอาหารที่สนใจในหน้ารายการอาหารก่อน แล้วระบบจะรวบรวมวัตถุดิบทั้งหมดให้อัตโนมัติที่นี่
             </p>
-            {!isUsingExternalStore && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => setDemoIds([...DEFAULT_DEMO_IDS])}
-                  className="btn btn-primary min-h-11"
-                >
-                  โหลด 3 สูตรตัวอย่างเพื่อทดสอบ
-                </button>
-              </div>
-            )}
+            <div className="flex flex-col justify-center gap-2 pt-2 sm:flex-row">
+              <Link
+                to="/"
+                className="btn btn-primary min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                ไปเลือกเมนูอาหาร
+              </Link>
+              <Link
+                to="/collection"
+                className="btn btn-outline min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                ดูรายการโปรด
+              </Link>
+            </div>
           </div>
         </section>
       )}
@@ -310,28 +237,10 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
 
       {/* Full Error State */}
       {uniqueIds.length > 0 && !isLoading && isError && (
-        <section
-          role="alert"
-          className="card border border-error/40 bg-error/10 p-6 text-center sm:p-8"
-        >
-          <div className="mx-auto max-w-md space-y-3">
-            <h2 className="text-lg font-bold text-error sm:text-xl">
-              ไม่สามารถโหลดข้อมูลวัตถุดิบได้
-            </h2>
-            <p className="text-sm text-base-content/80">
-              {errorMessage ?? 'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง'}
-            </p>
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => void retryAll()}
-                className="btn btn-error min-h-11"
-              >
-                ลองใหม่อีกครั้ง (Retry)
-              </button>
-            </div>
-          </div>
-        </section>
+        <ErrorState
+          message={errorMessage ?? 'ไม่สามารถโหลดข้อมูลวัตถุดิบจาก TheMealDB ได้'}
+          onRetry={() => void retryAll()}
+        />
       )}
 
       {/* Loaded State */}
@@ -350,6 +259,15 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
               >
                 ลองใหม่
               </button>
+            </div>
+          )}
+
+          {/* Missing Meals Banner */}
+          {missingIds.length > 0 && (
+            <div role="status" className="alert alert-info">
+              <span className="text-sm">
+                ไม่พบข้อมูลเมนูรหัส {missingIds.join(', ')} ในระบบ TheMealDB
+              </span>
             </div>
           )}
 
@@ -396,9 +314,10 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
               </h2>
               <div className="flex flex-wrap gap-2">
                 {meals.map((meal) => (
-                  <div
+                  <Link
                     key={meal.id}
-                    className="flex items-center gap-2 rounded-full border border-base-300 bg-base-100 py-1 pr-3 pl-1.5 text-xs sm:text-sm"
+                    to={`/item/${meal.id}`}
+                    className="flex min-h-11 items-center gap-2 rounded-full border border-base-300 bg-base-100 py-1 pr-3 pl-1.5 text-xs transition-colors hover:border-primary sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {meal.thumbUrl && (
                       <img
@@ -410,7 +329,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
                       />
                     )}
                     <span className="font-medium text-base-content">{meal.name}</span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </section>
@@ -495,7 +414,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
 
           {/* Checklist */}
           {visibleIngredients.length === 0 ? (
-            <div className="rounded-xl border border-base-300 bg-base-100 p-8 text-center text-sm text-base-content/75">
+            <div className="rounded-xl border border-base-300 bg-base-100 p-8 text-center text-sm text-base-content/80">
               ไม่พบรายการที่ตรงกับเงื่อนไขการค้นหาหรือการกรองในขณะนี้
             </div>
           ) : (
@@ -512,7 +431,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
           )}
         </div>
       )}
-    </main>
+    </div>
   )
 }
 

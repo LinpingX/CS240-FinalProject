@@ -1,14 +1,9 @@
 import { useMemo } from 'react'
 import { useQueries } from '@tanstack/react-query'
-import type {
-  AggregatedIngredient,
-  MealDetailRecord,
-  MealSummaryInfo,
-} from '../types/shopping'
-import {
-  aggregateMealIngredients,
-  fetchMealDetailById,
-} from '../utils/mealIngredients'
+import { fetchMealById } from '../api/mealApi'
+import type { MealDetail } from '../types/meal'
+import type { AggregatedIngredient, MealSummaryInfo } from '../types/shopping'
+import { aggregateMealIngredients } from '../utils/mealIngredients'
 
 const MEAL_STALE_TIME_MS = 1000 * 60 * 10
 const MEAL_GC_TIME_MS = 1000 * 60 * 30
@@ -21,13 +16,14 @@ export interface UseShoppingListResult {
   isFetching: boolean
   isError: boolean
   failedIds: string[]
+  missingIds: string[]
   errorMessage: string | null
   retryAll: () => Promise<void>
 }
 
 /**
  * Custom hook ของสมาชิก C สำหรับดึงรายละเอียดเมนูตาม IDs ด้วย TanStack Query (useQueries)
- * ใช้ queryKey ['meal', id] ให้ตรงกับ Detail Page และรวมส่วนผสมซ้ำให้อัตโนมัติ
+ * ใช้ queryKey ['meal', id] และ fetchMealById จาก api/mealApi.ts เพื่อแชร์ Cache กับ DetailPage / CollectionPage
  */
 export function useShoppingList(ids: readonly string[]): UseShoppingListResult {
   const uniqueIds = useMemo(
@@ -38,16 +34,15 @@ export function useShoppingList(ids: readonly string[]): UseShoppingListResult {
   const queries = useQueries({
     queries: uniqueIds.map((id) => ({
       queryKey: ['meal', id] as const,
-      queryFn: ({ signal }: { signal: AbortSignal }) =>
-        fetchMealDetailById(id, signal),
+      queryFn: () => fetchMealById(id),
       staleTime: MEAL_STALE_TIME_MS,
       gcTime: MEAL_GC_TIME_MS,
       retry: 1,
     })),
   })
 
-  const loadedMeals = useMemo<MealDetailRecord[]>(() => {
-    const list: MealDetailRecord[] = []
+  const loadedMeals = useMemo<MealDetail[]>(() => {
+    const list: MealDetail[] = []
     for (const query of queries) {
       if (query.data) {
         list.push(query.data)
@@ -84,6 +79,17 @@ export function useShoppingList(ids: readonly string[]): UseShoppingListResult {
     return failed
   }, [queries, uniqueIds])
 
+  const missingIds = useMemo<string[]>(() => {
+    const missing: string[] = []
+    queries.forEach((query, index) => {
+      if (query.isSuccess && query.data === null) {
+        const id = uniqueIds[index]
+        if (id) missing.push(id)
+      }
+    })
+    return missing
+  }, [queries, uniqueIds])
+
   const firstError = queries.find((q) => q.isError)?.error
   const errorMessage =
     firstError instanceof Error
@@ -113,6 +119,7 @@ export function useShoppingList(ids: readonly string[]): UseShoppingListResult {
     isFetching,
     isError,
     failedIds,
+    missingIds,
     errorMessage,
     retryAll,
   }

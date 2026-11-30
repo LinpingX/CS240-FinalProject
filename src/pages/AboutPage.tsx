@@ -1,3 +1,4 @@
+import ThemeSwitcher from '../components/ThemeSwitcher'
 import { TEAM_MEMBERS, type Member } from '../data/members'
 
 interface TechStackItem {
@@ -115,25 +116,30 @@ function MemberCard({ member }: { member: Member }) {
  */
 export function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl space-y-10">
       {/* Hero / Header */}
-      <section className="mb-8 rounded-2xl border border-base-300 bg-base-200/70 p-6 sm:p-8">
-        <div className="flex flex-col gap-3">
-          <span className="badge badge-outline badge-primary w-fit">
-            CS240 Frontend Development
-          </span>
-          <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-3xl lg:text-4xl">
-            เกี่ยวกับ Kitchen Compass
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-base-content/80 sm:text-base">
-            เว็บแอปพลิเคชันแบบ Modern Decoupled SPA สำหรับค้นหาสูตรอาหาร จัดเก็บเมนูโปรด
-            และสร้างรายการซื้อวัตถุดิบอัตโนมัติ (Shopping List Generator) จากสูตรที่เลือกไว้
-          </p>
+      <section className="rounded-2xl border border-base-300 bg-base-200/70 p-5 sm:p-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex flex-col gap-3">
+            <span className="badge badge-outline badge-primary w-fit">
+              CS240 Frontend Development
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-3xl lg:text-4xl">
+              เกี่ยวกับ Kitchen Compass
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-base-content/80 sm:text-base">
+              เว็บแอปพลิเคชันแบบ Modern Decoupled SPA สำหรับค้นหาสูตรอาหาร จัดเก็บเมนูโปรด
+              และสร้างรายการซื้อวัตถุดิบอัตโนมัติ (Shopping List Generator) จากสูตรที่เลือกไว้
+            </p>
+          </div>
+          <div className="shrink-0 self-start">
+            <ThemeSwitcher />
+          </div>
         </div>
       </section>
 
       {/* Team Members */}
-      <section aria-labelledby="team-heading" className="mb-10">
+      <section aria-labelledby="team-heading">
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 id="team-heading" className="text-xl font-bold text-base-content sm:text-2xl">
@@ -153,7 +159,7 @@ export function AboutPage() {
       </section>
 
       {/* API Attribution */}
-      <section aria-labelledby="api-heading" className="mb-10">
+      <section aria-labelledby="api-heading">
         <div className="card border border-base-300 bg-base-100 shadow-sm">
           <div className="card-body gap-4 p-6 sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -222,7 +228,7 @@ export function AboutPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 
