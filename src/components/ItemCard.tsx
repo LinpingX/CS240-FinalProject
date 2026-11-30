@@ -25,9 +25,10 @@ export function ItemCard({ meal }: ItemCardProps) {
             <button
                 type="button"
                 onClick={() => toggleFavorite(meal.idMeal)}
+                aria-pressed={isFavorite}
                 aria-label={isFavorite ? "ลบออกจากรายการโปรด" : "เพิ่มในรายการโปรด"}
-                className={`btn btn-circle btn-sm absolute top-3 right-3 shadow ${
-                    isFavorite ? "btn-error text-white" : "btn-ghost bg-base-100/80"
+                className={`btn btn-circle min-h-11 min-w-11 absolute top-2.5 right-2.5 shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    isFavorite ? "btn-error text-white" : "btn-ghost bg-base-100/90"
                 }`}
             >
                 {isFavorite ? "♥" : "♡"}
@@ -55,7 +56,7 @@ export function ItemCard({ meal }: ItemCardProps) {
             <div className="card-actions justify-end mt-3">
                 <Link
                     to={`/item/${meal.idMeal}`}
-                    className="btn btn-primary btn-sm w-full"
+                    className="btn btn-primary min-h-11 w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                     ดูวิธีทำ
                 </Link>

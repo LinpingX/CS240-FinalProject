@@ -25,10 +25,10 @@ export default function DetailPage() {
   const { data: meal, isLoading, isError, refetch } = useMealDetail(id)
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6">
+    <div className="mx-auto max-w-5xl space-y-4">
       <button
         type="button"
-        className="btn btn-ghost btn-sm mb-4"
+        className="btn btn-ghost min-h-11 px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         onClick={() => navigate(-1)}
       >
         ← ย้อนกลับ
@@ -41,8 +41,8 @@ export default function DetailPage() {
       {!isLoading && !isError && !meal && (
         <div className="py-16 text-center">
           <h2 className="mb-2 text-2xl font-bold">ไม่พบเมนู</h2>
-          <p className="mb-4 text-base-content/70">ไม่พบเมนูที่มีรหัส {id}</p>
-          <Link to="/" className="btn btn-primary">
+          <p className="mb-4 text-base-content/80">ไม่พบเมนูที่มีรหัส {id}</p>
+          <Link to="/" className="btn btn-primary min-h-11">
             กลับไปหน้ารายการ
           </Link>
         </div>
@@ -57,8 +57,10 @@ export default function DetailPage() {
           />
 
           <div className="flex flex-col gap-4">
-            <div className="flex items-start justify-between gap-3">
-              <h1 className="text-3xl font-bold">{meal.strMeal}</h1>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <h1 className="min-w-0 flex-1 text-2xl font-bold break-words sm:text-3xl">
+                {meal.strMeal}
+              </h1>
               <FavoriteButton id={meal.idMeal} />
             </div>
 
@@ -71,10 +73,10 @@ export default function DetailPage() {
               <a
                 href={meal.strYoutube}
                 target="_blank"
-                rel="noreferrer"
-                className="link link-primary w-fit"
+                rel="noopener noreferrer"
+                className="link link-primary inline-flex min-h-11 w-fit items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                ดูวิดีโอวิธีทำบน YouTube
+                ดูวิดีโอวิธีทำบน YouTube ↗
               </a>
             )}
           </div>
