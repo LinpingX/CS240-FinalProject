@@ -1,42 +1,25 @@
 # รายงานการตรวจ Responsive & Accessibility (360px / 768px / 1280px)
 
-## 1. ส่วนงานของสมาชิก C (แก้ไขในไฟล์ของ C เรียบร้อยแล้ว)
+## 1. ส่วนงานของสมาชิก C (แก้ไขครบถ้วนแล้ว)
 
 - **Breakpoints (`360px` มือถือ / `768px` แท็บเล็ต / `1280px` เดสก์ท็อป)**
-  - `AboutPage`: ใช้ Grid `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` สำหรับการ์ดสมาชิก และ `sm:grid-cols-2 lg:grid-cols-3` สำหรับ Tech Stack, ข้อความชื่อยาวใช้ `break-words` และ `min-w-0` ป้องกันการล้นจอบน 360px, ลบ `<main>` ซ้อน `<main>` (ใช้ `<div>` แทน) เพื่อไม่ให้เกิด Double Padding ภายใต้ `RootLayout`
+  - `AboutPage`: ใช้ Grid `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` สำหรับการ์ดสมาชิก และ `sm:grid-cols-2 lg:grid-cols-3` สำหรับ Tech Stack, ข้อความชื่อยาวใช้ `break-words` และ `min-w-0` ป้องกันการล้นจอบน 360px
   - `ExtendedPage`: เชื่อมกับ `useCollectionStore((s) => s.ids)` และ `ErrorState`, Toolbar ใช้ `grid-cols-1 md:grid-cols-12`, ปุ่ม `Copy List` / `Clear Checked` และปุ่ม Empty State ใช้ `w-full sm:w-auto` เรียงลงตัวบน 360px
 - **Accessibility**
-  - รูปภาพมี `alt` text ครบ (avatar สมาชิก และรูปเมนูในชิป)
-  - ปุ่ม, ลิงก์, Checkbox และชิปเมนูใช้ `min-h-11` (≥ 44px) บนมือถือ
-  - มี `focus-visible:outline-2` ชัดเจนทั้งโหมด Light และ Dark
-  - ใช้ `text-base-content/80` เพื่อรักษา Contrast ทั้ง Light และ Dark
+  - รูปภาพมี `alt` text ครบ, ปุ่ม/Checkbox/ชิปใช้ `min-h-11` (≥ 44px), มี `focus-visible:outline-2`, และใช้ `text-base-content/80` เพื่อรักษา Contrast ทั้ง Light และ Dark
 
 ---
 
-## 2. ปัญหาที่พบจริงในไฟล์ของสมาชิก A และ B (Checklist สำหรับส่งต่อ/ขออนุมัติแก้)
+## 2. การปรับปรุงเพิ่มเติมในไฟล์ของ A และ B (ดำเนินการหลังได้รับอนุมัติแล้ว)
 
 ### ไฟล์ของสมาชิก A
-1. **`src/router.tsx` (จำเป็นต้องเชื่อมหน้าของ C):**
-   - ปัจจุบัน route `/extended` และ `/about` ยังเป็น `<div>รอเพื่อน C มาใส่ ExtendedPage / AboutPage</div>` ต้องเปลี่ยนเป็น `<ExtendedPage />` และ `<AboutPage />`
-2. **`src/layouts/RootLayout.tsx`:**
-   - **360px Overflow / Wrapping:** `<header className="navbar ...">` มีโลโก้ `Kitchen Compass` และ `<ul className="menu menu-horizontal ...">` 4 เมนูอยู่บรรทัดเดียวกัน บนจอ `360px` เมนูจะล้นหรือบีบตกบรรทัด ควรเพิ่ม `flex-wrap` หรือทำ Mobile Menu (`dropdown` / `drawer`) และจัด `min-h-11` ให้ลิงก์นำทาง
-   - **Active Contrast:** `navLinkClass` ใช้ `bg-primary text-white` ซึ่งบนธีม Dark ของ DaisyUI อาจทำให้ contrast ไม่สม่ำเสมอ แนะนำ `bg-primary text-primary-content`
-   - **Theme Switcher:** ยังไม่มี `<ThemeSwitcher />` ใน Navbar ทำให้สลับธีมจากหน้า `/`, `/item/:id`, `/collection` ยังไม่ได้ และค่าธีมที่ persist จะยังไม่ถูก apply จนกว่าจะเข้าหน้าที่มี `ThemeSwitcher`
-3. **`src/pages/ItemsPage.tsx`:**
-   - ช่องค้นหา `<input>` ไม่มี `<label className="sr-only">` หรือ `aria-label`
-   - ปุ่มหมวดหมู่และปุ่ม Pagination ใช้ `btn-sm` (~32px) เล็กกว่า Touch Target 44px บนมือถือ
-4. **`src/components/ItemCard.tsx`:**
-   - ปุ่มหัวใจ (`btn-circle btn-sm`) ขนาด 32×32px ต่ำกว่า 44px บนมือถือ และยังไม่มี `aria-pressed={isFavorite}`
-5. **`src/components/ErrorState.tsx`:**
-   - ควรเพิ่ม `role="alert"` และปรับปุ่ม Retry จาก `btn-sm` เป็น `min-h-11`
+- [x] **`src/router.tsx`:** เชื่อม route `/extended` → `<ExtendedPage />` และ `/about` → `<AboutPage />`
+- [x] **`src/layouts/RootLayout.tsx`:** เพิ่ม `<ThemeSwitcher />` ใน Navbar, ปรับเป็น `flex-wrap` รองรับมือถือ `360px` ไม่ให้เมนูแนวนอนล้นจอ, เพิ่ม `min-h-11` ให้ลิงก์เมนู และใช้ `bg-primary text-primary-content` เพื่อ Contrast ที่ดีทั้ง Light และ Dark
+- [x] **`src/pages/ItemsPage.tsx`:** เพิ่ม `<label className="sr-only">` ให้ช่องค้นหา, ปรับ input/ปุ่มค้นหา/หมวดหมู่/Pagination เป็น `min-h-11` และ `shrink-0`
+- [x] **`src/components/ItemCard.tsx`:** ปรับปุ่มหัวใจเป็น `min-h-11 min-w-11` พร้อม `aria-pressed={isFavorite}` และปุ่ม "ดูวิธีทำ" เป็น `min-h-11`
+- [x] **`src/components/ErrorState.tsx`:** เพิ่ม `role="alert"` และปรับปุ่ม Retry เป็น `min-h-11`
 
 ### ไฟล์ของสมาชิก B
-1. **`src/pages/DetailPage.tsx`:**
-   - ปุ่ม `← ย้อนกลับ` ใช้ `btn-sm` ต่ำกว่า 44px บนมือถือ
-   - หัวข้อ `<div className="flex items-start justify-between gap-3">` ควรเพิ่ม `flex-wrap` เพื่อไม่ให้ชื่ออาหารยาวเบียด `FavoriteButton` บน `360px`
-   - ลิงก์ YouTube ใช้ `rel="noreferrer"` ควรเปลี่ยนเป็น `rel="noopener noreferrer"`
-2. **`src/components/FavoriteButton.tsx`:**
-   - ปุ่มใช้ `btn-sm` ต่ำกว่า 44px บนมือถือ (`min-h-11` เหมาะกว่า)
-3. **`src/pages/CollectionPage.tsx`:**
-   - Header `คอลเลกชันของฉัน` + ปุ่ม `ลบทั้งหมด` ควรเพิ่ม `flex-wrap gap-3` สำหรับ `360px` และปุ่ม `ลบทั้งหมด` / ปุ่ม `ลองใหม่` / `ลบ` ใช้ `btn-sm` ต่ำกว่า 44px
-   - แนะนำเพิ่มปุ่มลิงก์ไปหน้า `/extended` ("สร้าง Shopping List จากคอลเลกชันนี้") เมื่อมีรายการโปรด
+- [x] **`src/pages/DetailPage.tsx`:** ปรับปุ่มย้อนกลับเป็น `min-h-11`, เพิ่ม `flex-wrap` + `break-words` ในแถวหัวข้อสำหรับ `360px`, และเปลี่ยนลิงก์ YouTube เป็น `rel="noopener noreferrer"`
+- [x] **`src/components/FavoriteButton.tsx`:** ปรับขนาดปุ่มเป็น `min-h-11` พร้อม focus ring
+- [x] **`src/pages/CollectionPage.tsx`:** เพิ่ม `flex-wrap gap-3` ใน Header, ปรับปุ่มเป็น `min-h-11`, และเพิ่มปุ่มลิงก์ไปหน้า `/extended` ("สร้าง Shopping List")
