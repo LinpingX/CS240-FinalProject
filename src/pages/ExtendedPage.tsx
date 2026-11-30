@@ -96,10 +96,10 @@ function IngredientRow({
             </span>
           </div>
 
-          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-base-content/75 sm:text-sm">
+          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-base-content/80 sm:text-sm">
             {item.measures.map((entry, idx) => (
               <span key={`${entry.mealId}-${idx}`} className="break-words">
-                <span className="font-medium text-base-content/90">{entry.measure}</span>{' '}
+                <span className="font-medium text-base-content">{entry.measure}</span>{' '}
                 <span>({entry.mealName})</span>
               </span>
             ))}
@@ -231,7 +231,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
                 <h2 className="text-sm font-bold text-base-content sm:text-base">
                   โหมดทดสอบด้วย ID ตัวอย่าง (รอเชื่อม Collection Store ของสมาชิก B)
                 </h2>
-                <p className="text-xs text-base-content/75 sm:text-sm">
+                <p className="text-xs text-base-content/80 sm:text-sm">
                   เลือกหรือยกเลิกเมนูตัวอย่างด้านล่าง เพื่อดูการรวมวัตถุดิบซ้ำและการจัดการ Cache ของ TanStack Query
                 </p>
               </div>
@@ -240,14 +240,14 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
                 <button
                   type="button"
                   onClick={() => setDemoIds([...DEFAULT_DEMO_IDS])}
-                  className="btn btn-xs sm:btn-sm btn-outline min-h-9"
+                  className="btn btn-sm btn-outline min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   รีเซ็ตตัวอย่าง
                 </button>
                 <button
                   type="button"
                   onClick={() => setDemoIds([])}
-                  className="btn btn-xs sm:btn-sm btn-ghost min-h-9"
+                  className="btn btn-sm btn-ghost min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   ทดสอบหน้าว่าง
                 </button>
@@ -263,7 +263,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleDemoId(sample.id)}
-                    className={`btn btn-sm min-h-11 ${
+                    className={`btn btn-sm h-auto min-h-11 max-w-full whitespace-normal py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                       active ? 'btn-primary' : 'btn-outline bg-base-100'
                     }`}
                   >
@@ -346,7 +346,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
               <button
                 type="button"
                 onClick={() => void retryAll()}
-                className="btn btn-sm btn-warning btn-outline min-h-10"
+                className="btn btn-sm btn-warning btn-outline min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warning"
               >
                 ลองใหม่
               </button>
@@ -359,12 +359,12 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
             className="grid grid-cols-1 gap-3 sm:grid-cols-3"
           >
             <div className="rounded-xl border border-base-300 bg-base-100 p-4 shadow-xs">
-              <p className="text-xs font-medium text-base-content/70">จำนวนสูตรที่รวม</p>
+              <p className="text-xs font-medium text-base-content/80">จำนวนสูตรที่รวม</p>
               <p className="mt-1 text-2xl font-bold text-primary">{meals.length} สูตร</p>
             </div>
 
             <div className="rounded-xl border border-base-300 bg-base-100 p-4 shadow-xs">
-              <p className="text-xs font-medium text-base-content/70">
+              <p className="text-xs font-medium text-base-content/80">
                 วัตถุดิบรวม (หลังรวมซ้ำ)
               </p>
               <p className="mt-1 text-2xl font-bold text-base-content">
@@ -373,7 +373,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
             </div>
 
             <div className="rounded-xl border border-base-300 bg-base-100 p-4 shadow-xs">
-              <div className="flex items-center justify-between text-xs font-medium text-base-content/70">
+              <div className="flex items-center justify-between text-xs font-medium text-base-content/80">
                 <span>ซื้อแล้ว</span>
                 <span>{progressPercent}%</span>
               </div>
@@ -462,17 +462,17 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
             </div>
 
             <div className="flex flex-col gap-2 border-t border-base-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="text-xs text-base-content/70 sm:text-sm">
+              <div className="text-xs text-base-content/80 sm:text-sm">
                 แสดง {visibleIngredients.length} จาก {ingredients.length} รายการ
                 {isFetching && ' (กำลังอัปเดตข้อมูล...)'}
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <button
                   type="button"
                   onClick={() => void handleCopyList()}
                   disabled={ingredients.length === 0}
-                  className="btn btn-primary btn-sm min-h-11 flex-1 sm:flex-none"
+                  className="btn btn-primary btn-sm min-h-11 w-full sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {copyStatus === 'copied'
                     ? '✓ คัดลอกรายการแล้ว'
@@ -485,7 +485,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
                   type="button"
                   onClick={clearChecked}
                   disabled={checked.length === 0}
-                  className="btn btn-outline btn-sm min-h-11 flex-1 sm:flex-none"
+                  className="btn btn-outline btn-sm min-h-11 w-full sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   Clear Checked ({checked.length})
                 </button>

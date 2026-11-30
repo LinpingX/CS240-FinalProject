@@ -80,10 +80,10 @@ function MemberCard({ member }: { member: Member }) {
             <h3 className="text-lg font-bold text-base-content break-words">
               {member.fullName}
             </h3>
-            <p className="text-sm text-base-content/75">
+            <p className="text-sm text-base-content/80">
               ชื่อเล่น: <span className="font-medium text-base-content">{member.nickname}</span>
             </p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary">
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary break-words">
               {member.roleTitle}
             </p>
           </div>
@@ -139,7 +139,7 @@ export function AboutPage() {
             <h2 id="team-heading" className="text-xl font-bold text-base-content sm:text-2xl">
               สมาชิกทีมพัฒนา (3 คน)
             </h2>
-            <p className="text-sm text-base-content/75">
+            <p className="text-sm text-base-content/80">
               แบ่งหน้าที่พัฒนาแบบแยกโมดูลเพื่อลด Conflict และทำงานร่วมกันผ่าน Git Flow
             </p>
           </div>
@@ -198,7 +198,7 @@ export function AboutPage() {
           <h2 id="stack-heading" className="text-xl font-bold text-base-content sm:text-2xl">
             เทคโนโลยีที่ใช้ (Tech Stack)
           </h2>
-          <p className="text-sm text-base-content/75">
+          <p className="text-sm text-base-content/80">
             สถาปัตยกรรมแยกความรับผิดชอบชัดเจนระหว่าง Server State และ Client State
           </p>
         </div>
@@ -214,7 +214,7 @@ export function AboutPage() {
                   {tech.category}
                 </span>
                 <h3 className="text-base font-bold text-base-content">{tech.name}</h3>
-                <p className="text-sm leading-relaxed text-base-content/75">
+                <p className="text-sm leading-relaxed text-base-content/80">
                   {tech.purpose}
                 </p>
               </div>

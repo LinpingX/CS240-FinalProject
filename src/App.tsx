@@ -49,7 +49,7 @@ function App() {
                   role="tab"
                   aria-selected={activeTab === 'extended'}
                   onClick={() => setActiveTab('extended')}
-                  className={`tab min-h-10 px-3 text-sm ${
+                  className={`tab min-h-11 px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     activeTab === 'extended' ? 'tab-active font-semibold' : ''
                   }`}
                 >
@@ -60,7 +60,7 @@ function App() {
                   role="tab"
                   aria-selected={activeTab === 'about'}
                   onClick={() => setActiveTab('about')}
-                  className={`tab min-h-10 px-3 text-sm ${
+                  className={`tab min-h-11 px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     activeTab === 'about' ? 'tab-active font-semibold' : ''
                   }`}
                 >
