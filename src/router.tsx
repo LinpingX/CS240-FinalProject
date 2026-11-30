@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import { RootLayout } from "./layouts/RootLayout";
 import { ItemsPage } from "./pages/ItemsPage";
+import DetailPage from "./pages/DetailPage";
+import CollectionPage from "./pages/CollectionPage";
 
 export const router = createBrowserRouter([
   {
@@ -13,19 +15,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "item/:id",
-        element: (
-            <div className="p-8 text-center">
-                หน้ารายละเอียดอาหาร (รอเพื่อน B มาใส่ DetailPage)
-            </div>
-        ),
+        element: <DetailPage />,
       },
       {
         path: "collection",
-        element: (
-            <div className="p-8 text-center">
-                หน้ารายการโปรด (รอเพื่อน B มาใส่ CollectionPage)
-            </div>
-        ),
+        element: <CollectionPage />,
       },
       {
         path: "extended",
@@ -46,4 +40,3 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
- 
