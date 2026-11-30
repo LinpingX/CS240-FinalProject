@@ -78,25 +78,36 @@ export function ItemsPage() {
             </div>
 
             <form onSubmit={handleSearchSubmit} className="join w-full md:w-auto">
+                <label htmlFor="meal-search-input" className="sr-only">
+                    ค้นหาชื่อเมนูอาหาร
+                </label>
                 <input
-                    type="text"
+                    id="meal-search-input"
+                    type="search"
                     placeholder="ค้นหาชื่อเมนู เช่น Chicken, Pasta..."
-                    className="input input-bordered join-item w-full md:w-64"
+                    className="input input-bordered join-item min-h-11 min-w-0 flex-1 md:w-64"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
                 />
-                <button type="submit" className="btn btn-primary join-item">
+                <button
+                    type="submit"
+                    className="btn btn-primary join-item min-h-11 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
                     ค้นหา
                 </button>
             </form>
         </div>
 
         {/* ตัวกรองหมวดหมู่ (Filter) */}
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div
+            role="region"
+            aria-label="ตัวกรองหมวดหมู่อาหาร"
+            className="flex gap-2 overflow-x-auto pb-2"
+        >
             <button
                 type="button"
                 onClick={() => handleCategoryChange("All")}
-                className={`btn btn-sm rounded-full ${
+                className={`btn btn-sm min-h-11 shrink-0 rounded-full px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     selectedCategory === "All" && !searchQuery
                     ? "btn-primary"
                     : "btn-ghost bg-base-200"
@@ -109,7 +120,7 @@ export function ItemsPage() {
                     key={cat}
                     type="button"
                     onClick={() => handleCategoryChange(cat)}
-                    className={`btn btn-sm rounded-full ${
+                    className={`btn btn-sm min-h-11 shrink-0 rounded-full px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                         selectedCategory === cat ? "btn-primary" : "btn-ghost bg-base-200"
                     }`}
                 >
@@ -133,7 +144,7 @@ export function ItemsPage() {
                 <button
                     type="button"
                     onClick={() => handleCategoryChange("All")}
-                    className="btn btn-primary btn-sm mt-4"
+                    className="btn btn-primary min-h-11 mt-4"
                 >
                     กลับไปดูเมนูทั้งหมด
                 </button>
@@ -152,7 +163,7 @@ export function ItemsPage() {
                         <div className="join">
                             <button
                                 type="button"
-                                className="join-item btn btn-sm"
+                                className="join-item btn btn-sm min-h-11 px-3"
                                 disabled={safePage === 1}
                                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                             >
@@ -160,13 +171,13 @@ export function ItemsPage() {
                             </button>
                             <button
                                 type="button"
-                                className="join-item btn btn-sm btn-active pointer-events-none"
+                                className="join-item btn btn-sm min-h-11 px-3 btn-active pointer-events-none"
                             >
                                 หน้า {safePage} / {totalPages}
                             </button>
                             <button
                                 type="button"
-                                className="join-item btn btn-sm"
+                                className="join-item btn btn-sm min-h-11 px-3"
                                 disabled={safePage === totalPages}
                                 onClick={() =>
                                     setCurrentPage((p) => Math.min(totalPages, p + 1))

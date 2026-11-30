@@ -12,7 +12,7 @@ export default function FavoriteButton({ id }: FavoriteButtonProps) {
     <button
       type="button"
       aria-pressed={isSaved}
-      className={`btn btn-sm ${isSaved ? 'btn-error' : 'btn-outline'}`}
+      className={`btn min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${isSaved ? 'btn-error' : 'btn-outline'}`}
       onClick={(e) => {
         e.preventDefault()
         e.stopPropagation()
