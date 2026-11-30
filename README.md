@@ -1,3 +1,14 @@
+# CS240 Final Project
+
+โปรเจกต์พัฒนาเว็บแอปพลิเคชันด้วย React + TypeScript + Vite
+
+## วิธีติดตั้งและรันโปรเจกต์ (สำหรับเพื่อนร่วมทีมหลัง Clone)
+
+1. **Clone โปรเจกต์ลงเครื่อง**
+   ```bash
+   git clone [https://github.com/LinpingX/CS240-FinalProject.git](https://github.com/LinpingX/CS240-FinalProject.git)
+   cd CS240-FinalProject
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
