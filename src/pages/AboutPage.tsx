@@ -80,9 +80,11 @@ function MemberCard({ member }: { member: Member }) {
             <h3 className="text-lg font-bold text-base-content break-words">
               {member.fullName}
             </h3>
-            <p className="text-sm text-base-content/80">
-              ชื่อเล่น: <span className="font-medium text-base-content">{member.nickname}</span>
-            </p>
+            {member.nickname && (
+              <p className="text-sm text-base-content/80">
+                ชื่อเล่น: <span className="font-medium text-base-content">{member.nickname}</span>
+              </p>
+            )}
             <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary break-words">
               {member.roleTitle}
             </p>
