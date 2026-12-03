@@ -24,13 +24,13 @@
 - ชื่อโปรเจกต์: **Kitchen Compass** (รายวิชา CS240 Frontend Development)
 - ประเภทระบบ: Modern Decoupled Single Page Application (SPA)
 - รายชื่อสมาชิกทั้ง 3 คน พร้อมบทบาทหน้าที่:
-  - **สมาชิก A:** `[ชื่อ-นามสกุล A]` — Core Architecture, Router, API Client, Items Page, SkeletonCard, ErrorState
-  - **สมาชิก B:** `[ชื่อ-นามสกุล B]` — Detail Page, Collection Store (Zustand), Collection Page
-  - **สมาชิก C:** `[ชื่อ-นามสกุล C]` — About Page, Extended Page (Shopping List Generator), Theme Switcher, Responsive & Documentation
+  - **สมาชิก A:** `Peerapol Nimkheaw` (1680706353) — Core Architecture, Router, API Client, Items Page, SkeletonCard, ErrorState
+  - **สมาชิก B:** `Paphatson Watcharawongsri` (1680703335) — Detail Page, Collection Store (Zustand), Collection Page
+  - **สมาชิก C:** `Pitipan Khamphukead` (1680706486) — About Page, Extended Page (Shopping List Generator), Theme Switcher, Responsive & Documentation
 
 **สคริปต์พูด:**
 > "สวัสดีอาจารย์และเพื่อนๆ ทุกคนครับ/ค่ะ วันนี้กลุ่มของพวกเราขออนุญาตนำเสนอโปรเจกต์ **Kitchen Compass** ซึ่งเป็นเว็บแอปพลิเคชันแบบ Modern Decoupled SPA สำหรับการค้นหาสูตรอาหาร จัดเก็บเมนูโปรด และวางแผนการซื้อวัตถุดิบอัตโนมัติครับ/ค่ะ
-> โปรเจกต์นี้พัฒนาโดยสมาชิก 3 คน โดยแบ่งขอบเขตงานออกเป็น 3 ส่วนหลักอย่างชัดเจน ได้แก่ คุณ `[ชื่อ A]` ดูแลโครงสร้างหลัก ระบบค้นหาและหน้ารายการอาหาร, คุณ `[ชื่อ B]` ดูแลหน้ารายละเอียดสูตรอาหารและระบบคอลเลกชัน และกระผม/ดิฉัน `[ชื่อ C]` ดูแลหน้า About, ฟีเจอร์เสริม Shopping List Generator, ระบบสลับธีม, การปรับปรุง Responsive รวมถึงเอกสารและ Deployment ครับ/ค่ะ"
+> โปรเจกต์นี้พัฒนาโดยสมาชิก 3 คน โดยแบ่งขอบเขตงานออกเป็น 3 ส่วนหลักอย่างชัดเจน ได้แก่ คุณ Peerapol Nimkheaw ดูแลโครงสร้างหลัก ระบบค้นหาและหน้ารายการอาหาร, คุณ Paphatson Watcharawongsri ดูแลหน้ารายละเอียดสูตรอาหารและระบบคอลเลกชัน และกระผม Pitipan Khamphukead ดูแลหน้า About, ฟีเจอร์เสริม Shopping List Generator, ระบบสลับธีม, การปรับปรุง Responsive รวมถึงเอกสารและ Deployment ครับ/ค่ะ"
 
 ---
 
@@ -78,14 +78,14 @@
 
 ### สไลด์ที่ 6–8: การทำงานของแต่ละหน้า & ส่วนที่สมาชิกแต่ละคนรับผิดชอบ (3.5 นาที)
 **เนื้อหาบนสไลด์ (แบ่ง 3 ส่วน):**
-1. **ส่วนของสมาชิก A (`[ชื่อ A]`):**
+1. **ส่วนของสมาชิก A (Peerapol Nimkheaw):**
    - `RootLayout` และ `router.tsx`: `[เติมคำอธิบายโครงสร้าง Navigation / Outlet / Routes]`
    - `ItemsPage`: `[เติมคำอธิบายการค้นหา กรองหมวดหมู่ การแสดงผล Grid]`
    - `SkeletonCard` & `ErrorState`: `[เติมคำอธิบายการใช้งานร่วมกันในระบบ]`
-2. **ส่วนของสมาชิก B (`[ชื่อ B]`):**
+2. **ส่วนของสมาชิก B (Paphatson Watcharawongsri):**
    - `DetailPage`: `[เติมคำอธิบายการแสดงรูป วิธีทำ ส่วนผสม และปุ่มเพิ่มลงคอลเลกชัน]`
    - `Collection Store` & `CollectionPage`: `[เติมคำอธิบายการเก็บเฉพาะ ID และการดึงข้อมูลมาแสดง]`
-3. **ส่วนของสมาชิก C (`[ชื่อ C]`):**
+3. **ส่วนของสมาชิก C (Pitipan Khamphukead):**
    - `AboutPage`: แสดงข้อมูลสมาชิก 3 คน, การอ้างอิง TheMealDB API และสรุป Tech Stack
    - `ExtendedPage (Shopping List Generator)`: ดึงข้อมูลสูตรด้วย `useQueries`, รวมวัตถุดิบที่ซ้ำกันข้ามสูตร, นับจำนวนสูตรที่ใช้, ติ๊กซื้อแล้ว, คัดลอกรายการ (Copy List) และล้างรายการที่ซื้อแล้ว (Clear Checked) พร้อม `ThemeSwitcher`
    - Responsive Design (360px / 768px / 1280px) และ Deployment Config
@@ -112,7 +112,8 @@
 ### สไลด์ที่ 10: สรุปและถาม-ตอบ (2.0 นาที)
 **เนื้อหาบนสไลด์:**
 - สิ่งที่ได้เรียนรู้: Decoupled Architecture, การทำงานร่วมกันด้วย Git Branch, Strict TypeScript, Responsive & Accessibility
-- ลิงก์ Repository & Live Demo: `https://github.com/LinpingX/CS240-FinalProject`
+- ลิงก์ Repository: `https://github.com/LinpingX/CS240-FinalProject`
+- ลิงก์ Live Demo: `https://cs240-finalproject.netlify.app`
 - Q&A
 
 **สคริปต์พูด:**
