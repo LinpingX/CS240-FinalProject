@@ -2,7 +2,7 @@
 
 เว็บแอปพลิเคชันแบบ **Modern Decoupled SPA** สำหรับค้นหาสูตรอาหาร จัดเก็บเมนูโปรด และสร้างรายการซื้อวัตถุดิบอัตโนมัติ (**Shopping List Generator**) พัฒนาในรายวิชา **CS240 Frontend Development**
 
-- **Live Demo:** `[ใส่ลิงก์ Live Demo หลัง Deploy บน Vercel / Netlify]`
+- **Live Demo:** [https://cs240-finalproject.netlify.app](https://cs240-finalproject.netlify.app)
 - **Repository:** [https://github.com/LinpingX/CS240-FinalProject](https://github.com/LinpingX/CS240-FinalProject)
 
 ---
@@ -72,7 +72,7 @@ node script/fetch-sample.mjs
 │   └── responsive-checklist.md  # รายงานตรวจ Responsive & Accessibility
 ├── public/
 │   ├── _redirects               # SPA fallback สำหรับ Netlify
-│   └── members/                 # รูปโปรไฟล์สมาชิก (Placeholder SVG)
+│   └── members/                 # รูปโปรไฟล์สมาชิกทีมพัฒนา
 ├── sample-data/
 │   └── themealdb.json           # ข้อมูลตัวอย่าง 40 เมนูจาก TheMealDB API
 ├── screenshots/

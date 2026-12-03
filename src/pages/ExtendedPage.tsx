@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { ErrorState } from '../components/ErrorState'
-import ThemeSwitcher from '../components/ThemeSwitcher'
 import { useShoppingList } from '../hooks/useShoppingList'
 import { useCollectionStore } from '../store/useCollectionStore'
 import { useShoppingStore } from '../store/useShoppingStore'
@@ -9,13 +8,6 @@ import type { AggregatedIngredient } from '../types/shopping'
 import { formatShoppingListText } from '../utils/mealIngredients'
 
 type SortOrder = 'recipes' | 'name'
-
-interface ExtendedPageProps {
-  /**
-   * ระบุ IDs เองได้สำหรับการทดสอบ (ค่าเริ่มต้นอ่านจาก useCollectionStore ของสมาชิก B)
-   */
-  collectionIds?: readonly string[]
-}
 
 function ShoppingListSkeleton() {
   return (
@@ -103,9 +95,8 @@ function IngredientRow({
  * อ่านเฉพาะ ID เมนูจาก useCollectionStore ของสมาชิก B แล้วดึงข้อมูลด้วย TanStack Query (useQueries)
  * และเก็บสถานะการติ๊กซื้อแล้วใน Zustand (useShoppingStore)
  */
-export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
-  const storeIds = useCollectionStore((state) => state.ids)
-  const activeIds = collectionIds ?? storeIds
+export function ExtendedPage() {
+  const collectionIds = useCollectionStore((state) => state.ids)
 
   const [searchTerm, setSearchTerm] = useState('')
   const [hideChecked, setHideChecked] = useState(false)
@@ -127,7 +118,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
     missingIds,
     errorMessage,
     retryAll,
-  } = useShoppingList(activeIds)
+  } = useShoppingList(collectionIds)
 
   const checkedSet = useMemo(() => new Set(checked), [checked])
 
@@ -183,7 +174,7 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6">
       {/* Header */}
-      <header className="flex flex-col gap-4 rounded-2xl border border-base-300 bg-base-200/70 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <header className="rounded-2xl border border-base-300 bg-base-200/70 p-5 sm:p-7">
         <div className="space-y-1.5">
           <span className="badge badge-primary badge-outline">
             Extended Feature
@@ -194,10 +185,6 @@ export function ExtendedPage({ collectionIds }: ExtendedPageProps) {
           <p className="text-sm text-base-content/80 sm:text-base">
             รวมส่วนผสมจากสูตรอาหารในรายการโปรดอัตโนมัติ นับจำนวนสูตรที่ใช้ร่วมกัน และติ๊กซื้อแล้วได้ทันที
           </p>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2 self-start sm:self-center">
-          <ThemeSwitcher />
         </div>
       </header>
 

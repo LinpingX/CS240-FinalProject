@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Member 3 placeholder avatar">
-  <rect width="240" height="240" rx="24" fill="#bbf7d0" />
-  <circle cx="120" cy="92" r="42" fill="#16a34a" />
-  <path d="M48 212c0-39.8 32.2-68 72-68s72 28.2 72 68" fill="#16a34a" />
-  <text x="120" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#14532d">Member C</text>
-</svg>

@@ -1,13 +1,11 @@
 /**
  * ข้อมูลสมาชิกทีมพัฒนาโปรเจกต์ Kitchen Compass (CS240)
- * หมายเหตุ: กรุณาแก้ไขข้อมูล placeholder ด้านล่างให้เป็นข้อมูลจริงของสมาชิกทั้ง 3 คน
- * และวางรูปถ่ายจริงในโฟลเดอร์ public/members/ แล้วอัปเดตพาธใน avatarUrl
  */
 export interface Member {
   id: string
   roleCode: 'A' | 'B' | 'C'
   fullName: string
-  nickname: string
+  nickname?: string
   studentId: string
   roleTitle: string
   responsibilities: readonly string[]
@@ -18,43 +16,40 @@ export const TEAM_MEMBERS: readonly Member[] = [
   {
     id: 'member-a',
     roleCode: 'A',
-    fullName: '[ชื่อ-นามสกุล สมาชิก A]',
-    nickname: '[ชื่อเล่น A]',
-    studentId: '[รหัสนักศึกษา A]',
+    fullName: 'Peerapol Nimkheaw',
+    studentId: '1680706353',
     roleTitle: 'Core Architecture & Discovery',
     responsibilities: [
       'วางโครงสร้างโปรเจกต์, Router และ RootLayout',
       'สร้าง API Client, TypeScript Types และหน้ารายการเมนู (Items Page)',
       'ออกแบบคอมโพเนนต์กลาง SkeletonCard และ ErrorState',
     ],
-    avatarUrl: '/members/member-1.svg',
+    avatarUrl: '/members/peerapol.jpg',
   },
   {
     id: 'member-b',
     roleCode: 'B',
-    fullName: '[ชื่อ-นามสกุล สมาชิก B]',
-    nickname: '[ชื่อเล่น B]',
-    studentId: '[รหัสนักศึกษา B]',
+    fullName: 'Paphatson Watcharawongsri',
+    studentId: '1680703335',
     roleTitle: 'Recipe Details & Collection',
     responsibilities: [
       'พัฒนาหน้ารายละเอียดสูตรอาหาร (Detail Page)',
       'จัดการ Zustand Collection Store (เก็บเฉพาะรหัสเมนู)',
       'พัฒนาหน้าคอลเลกชันเมนูโปรด (Collection Page)',
     ],
-    avatarUrl: '/members/member-2.svg',
+    avatarUrl: '/members/paphatson.jpg',
   },
   {
     id: 'member-c',
     roleCode: 'C',
-    fullName: '[ชื่อ-นามสกุล สมาชิก C]',
-    nickname: '[ชื่อเล่น C]',
-    studentId: '[รหัสนักศึกษา C]',
+    fullName: 'Pitipan Khamphukead',
+    studentId: '1680706486',
     roleTitle: 'Extended Features, UX & Deployment',
     responsibilities: [
       'พัฒนาหน้า About Page และหน้า Shopping List Generator (Extended Page)',
       'จัดการ Theme Switcher (Light/Dark) และตรวจ Responsive/Accessibility ทั้งเว็บ',
       'จัดทำเอกสาร README, ข้อมูลตัวอย่าง, สคริปต์นำเสนอ และตั้งค่า Deploy',
     ],
-    avatarUrl: '/members/member-3.svg',
+    avatarUrl: '/members/pitipan.jpg',
   },
 ]
