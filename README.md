@@ -66,10 +66,6 @@ node script/fetch-sample.mjs
 ## 4. โครงสร้างโฟลเดอร์
 
 ```text
-├── docs/
-│   ├── deploy-guide.md          # ขั้นตอน Deploy บน Vercel และ Netlify
-│   ├── presentation-outline.md  # Outline สไลด์นำเสนอ 15 นาที + สคริปต์พูด
-│   └── responsive-checklist.md  # รายงานตรวจ Responsive & Accessibility
 ├── public/
 │   ├── _redirects               # SPA fallback สำหรับ Netlify
 │   └── members/                 # รูปโปรไฟล์สมาชิกทีมพัฒนา
@@ -142,8 +138,3 @@ node script/fetch-sample.mjs
 - **สมาชิก C:** `AboutPage`, `ExtendedPage` (Shopping List Generator + `useShoppingList` + `useShoppingStore`), `ThemeSwitcher` (`useThemeStore`), Responsive & Accessibility Audit/Polish, `README.md`, Sample Data, เอกสารนำเสนอ และ Deploy Config
 
 ---
-
-## 7. การ Deploy (Vercel & Netlify)
-
-โปรเจกต์ตั้งค่า SPA Fallback สำหรับ `createBrowserRouter` ไว้แล้วทั้ง `vercel.json` และ `public/_redirects`
-สามารถดูขั้นตอนการ Deploy แบบทีละขั้นได้ที่ [docs/deploy-guide.md](docs/deploy-guide.md)
